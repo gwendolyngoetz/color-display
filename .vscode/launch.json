@@ -10,7 +10,7 @@
             "request": "launch",
             "preLaunchTask": "build",
             // If you have changed target frameworks, make sure to update the program path.
-            "program": "${workspaceFolder}/ColorDisplay.Web/bin/Debug/net6.0/ColorDisplay.Web.dll",
+            "program": "${workspaceFolder}/ColorDisplay.Web/bin/Debug/net11.0/ColorDisplay.Web.dll",
             "args": [],
             "cwd": "${workspaceFolder}/ColorDisplay.Web",
             "stopAtEntry": false,
