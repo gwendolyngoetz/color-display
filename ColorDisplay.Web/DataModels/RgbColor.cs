@@ -21,7 +21,7 @@ namespace ColorDisplay.Web.DataModels
 
         public static (int r, int g, int b) GetRgbFromColorString(string rgbColorString)
         {
-            rgbColorString = rgbColorString.Replace("rgb(", "").Replace(")", "").Replace(" ", "");
+            rgbColorString = rgbColorString.Replace("rgb(", "", StringComparison.OrdinalIgnoreCase).Replace(")", "").Replace(" ", "");
             var split = rgbColorString.Split(',');
             var r = int.Parse(split[0].Trim());
             var g = int.Parse(split[1].Trim());
@@ -87,6 +87,11 @@ namespace ColorDisplay.Web.DataModels
         public HslColor ToHsl()
         {
             return new HslColor(this);
+        }
+
+        public CmykColor ToCmyk()
+        {
+            return new CmykColor(this);
         }
     
         public IEnumerable<RgbColor> GetTints(int numberOfTints)

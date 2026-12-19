@@ -9,6 +9,7 @@ namespace ColorDisplay.Web.DataModels
         public HslColor HSL { get; private set; }
         public HsvColor HSV { get; private set; }
         public RgbColor RGB { get; private set; }
+        public CmykColor CMYK { get; private set; }
 
         public Color(string hexString)
         {
@@ -16,6 +17,7 @@ namespace ColorDisplay.Web.DataModels
             RGB = Hex.ToRgb();
             HSL = RGB.ToHsl();
             HSV = RGB.ToHsv();
+            CMYK = RGB.ToCmyk();
         }
 
         public Color(int r, int g, int b)
@@ -24,6 +26,7 @@ namespace ColorDisplay.Web.DataModels
             Hex = RGB.ToHex();
             HSL = RGB.ToHsl();
             HSV = RGB.ToHsv();
+            CMYK = RGB.ToCmyk();
         }
     }
 

@@ -45,6 +45,18 @@ namespace ColorDisplay.Web.tests
         }
 
         [Theory]
+        [InlineData(255, 0,   0,   "cmyk(0%, 100%, 100%, 0%)")]
+        [InlineData(0,   0,   0,   "cmyk(0%, 0%, 0%, 100%)")]
+        [InlineData(255, 255, 255, "cmyk(0%, 0%, 0%, 0%)")]
+        [InlineData(90,  71,  153, "cmyk(41.2%, 53.6%, 0%, 40%)")]
+        public void convert_rgb_to_cmyk(int r, int g, int b, string cmykString)
+        {
+            var rgbColor = new RgbColor(r, g, b);
+            var cmykColor = rgbColor.ToCmyk();
+            cmykColor.ColorString.ShouldBe(cmykString);
+        }
+
+        [Theory]
         [InlineData("rgb(255, 0, 0)", 255, 0, 0)]
         [InlineData("rgb(0, 0, 0)", 0, 0, 0)]
         [InlineData("rgb(255, 255, 255)", 255, 255, 255)]
