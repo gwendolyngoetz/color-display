@@ -3,9 +3,9 @@ name: Build
 on:
   workflow_dispatch: {}
   pull_request:
-    branches: [ master ]
+    branches: [main]
     paths-ignore:
-      - '**.md'
+      - "**.md"
 
 env:
   PRIVATE_DOCKER_REGISTRY: ${{ secrets.REGISTRY_HOSTNAME }}
@@ -17,15 +17,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
-    
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v6
-      with:
-        dotnet-version: '11.x'
-  
-    - name: Build Web
-      run: bin/build-web.sh
-      
-    - name: Build Container
-      run: bin/build-container.sh
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.x"
+
+      - name: Build Web
+        run: bin/build-web.sh
+
+      - name: Build Container
+        run: bin/build-container.sh
