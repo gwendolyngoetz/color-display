@@ -28,7 +28,7 @@
                             <a class="@activeColor" asp-area="" asp-controller="Color" asp-action="Index">Color</a>
                         </li><li>
                             <input style="width: 128px" id="colorHex" type="text" value="ff00ff" placeholder="ffffff" />
-                            <input class="button" type="submit" value="Go" onclick = "location.href = '/color/' + document.getElementById('colorHex').value;return false;" />
+                            <input class="button" type="submit" value="Go" onclick="location.href = '/color/' + encodeURIComponent(document.getElementById('colorHex').value.trim());return false;" />
                         </li>
                     </ul>
                 </div>

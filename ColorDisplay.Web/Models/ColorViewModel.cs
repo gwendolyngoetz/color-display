@@ -9,6 +9,7 @@ namespace ColorDisplay.Web.Models
         public string RgbColorString { get; set; }
         public string HslColorString { get; set; }
         public string HsvColorString { get; set; }
+        public string CmykColorString { get; set; }
 
         public int DecimalR { get; set; }
         public int DecimalG { get; set; }
@@ -51,6 +52,7 @@ namespace ColorDisplay.Web.Models
             RgbColorString = color.Color.RGB.ColorString;
             HsvColorString = color.Color.HSV.ColorString;
             HslColorString = color.Color.HSL.ColorString;
+            CmykColorString = color.Color.CMYK.ColorString;
 
             DecimalR = color.Color.Hex.DecimalR;
             DecimalG = color.Color.Hex.DecimalG;

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using ColorDisplay.Web.DataModels;
 
@@ -23,6 +24,20 @@ namespace ColorDisplay.Web.DataModel
 
         public ColorInformation(RgbColor rgbColor)
         {
+            Color = new Color(rgbColor.R, rgbColor.G, rgbColor.B);
+            LoadRelatedColors();
+        }
+
+        public ColorInformation(HslColor hslColor)
+        {
+            var rgbColor = hslColor.ToRgb();
+            Color = new Color(rgbColor.R, rgbColor.G, rgbColor.B);
+            LoadRelatedColors();
+        }
+
+        public ColorInformation(CmykColor cmykColor)
+        {
+            var rgbColor = cmykColor.ToRgb();
             Color = new Color(rgbColor.R, rgbColor.G, rgbColor.B);
             LoadRelatedColors();
         }
@@ -66,9 +81,19 @@ namespace ColorDisplay.Web.DataModel
 
        public ColorInformation GetColor(string colorString)
        {
-           if (colorString.Contains("rgb"))
+           if (colorString.Contains("rgb", StringComparison.OrdinalIgnoreCase))
            {
                return GetColorByRgb(colorString);
+           }
+
+           if (colorString.Contains("hsl", StringComparison.OrdinalIgnoreCase))
+           {
+               return GetColorByHsl(colorString);
+           }
+
+           if (colorString.Contains("cmyk", StringComparison.OrdinalIgnoreCase))
+           {
+               return GetColorByCmyk(colorString);
            }
 
            return GetColorByHex(colorString);
@@ -84,6 +109,18 @@ namespace ColorDisplay.Web.DataModel
        {
            var rgbColor = RgbColor.Parse(colorRgbString);
            return new ColorInformation(rgbColor);
+       }
+
+       private ColorInformation GetColorByHsl(string colorHslString)
+       {
+           var hslColor = HslColor.Parse(colorHslString);
+           return new ColorInformation(hslColor);
+       }
+
+       private ColorInformation GetColorByCmyk(string colorCmykString)
+       {
+           var cmykColor = CmykColor.Parse(colorCmykString);
+           return new ColorInformation(cmykColor);
        }
    }
 }
